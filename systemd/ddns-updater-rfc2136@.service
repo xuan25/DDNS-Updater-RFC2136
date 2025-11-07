@@ -1,0 +1,13 @@
+[Unit]
+Description=DDNS Updater RFC2136
+After=network.target nss-lookup.target
+
+[Service]
+User=root
+Group=root
+WorkingDirectory=/opt/ddns_updater_rfc2136
+ExecStart=/opt/ddns_updater_rfc2136/.venv/bin/python main.py --config config/%I.ini
+Restart=on-failure
+
+[Install]
+WantedBy=multi-user.target
